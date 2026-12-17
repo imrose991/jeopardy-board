@@ -14,7 +14,7 @@ function idxOf(t) { return S.players.findIndex(p => p.token === t); }
 function nextEmoji() { const used = [...draft, ...S.players].map(p => p.emoji); return CONFIG.avatars.find(a => !used.includes(a)) || CONFIG.avatars[used.length % CONFIG.avatars.length]; }
 function stateFor(t) {
   const by = B.by !== null ? S.players[B.by] : null;
-  return { t: "s", phase: by ? "locked" : (S.screen === "clue" && B.open ? "open" : "closed"), by: by ? by.name : "", me: !!by && by.token === t };
+  return { t: "s", phase: by ? "locked" : (B.open ? "open" : "closed"), by: by ? by.name : "", me: !!by && by.token === t };
 }
 function send(t) { (conns[t] || []).forEach(c => { if (c.open) { try { c.send(stateFor(t)); } catch (e) {} } }); }
 function broadcast() { Object.keys(conns).forEach(send); }

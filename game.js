@@ -72,8 +72,9 @@ function renderBoard() {
     const c = r.categories[col].clues[row] || ["", ""];
     const opts = c[2] || {};
     S.cur = { col, row, cat: r.categories[col].name, q: c[0], a: c[1], img: opts.img || "", dd: !!opts.dd, points: vals[row], wager: null, who: S.turn, reveal: false };
-    B = { open: !S.cur.dd, by: null }; broadcast();
+    B = { open: !S.cur.dd, by: null };
     go("clue");
+    broadcast();
   });
   const advance = () => { if (!last) { S.round++; S.turn = S.turn; go("board"); } else go(CONFIG.final ? "final" : "end"); };
   document.getElementById("skip").onclick = advance;
